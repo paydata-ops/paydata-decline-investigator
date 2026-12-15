@@ -1,0 +1,1861 @@
+{
+ "checked": "2026-12-15",
+ "visa": {
+  "04": {
+   "meaning": "Pick up card",
+   "decided_by": "issuer",
+   "note": "The issuer wants the card taken out of use but hasn't said that fraud is the reason. Online it simply means the card is blocked for good.",
+   "next_step": "Ask for another card",
+   "checks": [
+    "retried",
+    "setup",
+    "where"
+   ],
+   "category": "1"
+  },
+  "07": {
+   "meaning": "Pick up card, special condition",
+   "decided_by": "issuer",
+   "note": "Like 04, but the issuer links the account to fraud. Treat the order with care.",
+   "next_step": "Ask for another card and review the order. Don't tell the customer that fraud is suspected",
+   "checks": [
+    "threeds",
+    "cvv",
+    "avs",
+    "velocity",
+    "amount",
+    "cross_border",
+    "later_success",
+    "where"
+   ],
+   "category": "1"
+  },
+  "12": {
+   "meaning": "Invalid transaction",
+   "decided_by": "issuer",
+   "note": "The issuer doesn't allow this type of transaction on the card, for example an international payment on some debit cards. A rise at one merchant can also come from the transaction being sent with the wrong type or flags.",
+   "next_step": "Ask for another card. If many cards are affected, check how the transaction is being sent",
+   "checks": [
+    "setup",
+    "cross_border",
+    "threeds",
+    "where",
+    "later_success"
+   ],
+   "category": "1"
+  },
+  "14": {
+   "meaning": "Invalid account number",
+   "decided_by": "issuer",
+   "note": "The number doesn't match any account: a typing error, a closed account, or numbers being guessed. A burst of small amounts suggests card testing. Visa treats it as never retry on the same number.",
+   "next_step": "Have the customer re-enter the number. Never resend the same one",
+   "checks": [
+    "velocity",
+    "amount",
+    "expiry",
+    "where",
+    "retried"
+   ],
+   "category": "1"
+  },
+  "15": {
+   "meaning": "No such issuer",
+   "decided_by": "network",
+   "note": "The first digits don't belong to any known issuer, so the number is wrong or the BIN table is out of date.",
+   "next_step": "Have the customer check the number. If valid cards are hit, check BIN and routing tables",
+   "checks": [
+    "velocity",
+    "amount",
+    "expiry",
+    "where",
+    "retried"
+   ],
+   "category": "1"
+  },
+  "41": {
+   "meaning": "Lost card",
+   "decided_by": "issuer",
+   "note": "The cardholder reported the card lost. A stored card will keep failing until it's replaced.",
+   "next_step": "Stop charging the card and ask for another",
+   "checks": [
+    "retried",
+    "setup",
+    "where"
+   ],
+   "category": "1"
+  },
+  "43": {
+   "meaning": "Stolen card",
+   "decided_by": "issuer",
+   "note": "The cardholder reported the card stolen. A new order on it is a strong fraud signal.",
+   "next_step": "Stop, ask for another card and review the order",
+   "checks": [
+    "retried",
+    "setup",
+    "where"
+   ],
+   "category": "1"
+  },
+  "46": {
+   "meaning": "Closed account",
+   "decided_by": "issuer",
+   "note": "The account no longer exists. Common on subscriptions with old stored cards.",
+   "next_step": "Stop charging the card and ask for another. Account updater may have a replacement",
+   "checks": [
+    "retried",
+    "setup",
+    "where"
+   ],
+   "category": "1"
+  },
+  "57": {
+   "meaning": "Transaction not permitted to cardholder",
+   "decided_by": "issuer",
+   "note": "The issuer or cardholder has restricted this kind of payment, such as online, foreign or a certain merchant type. Since April 2025 Visa has a separate code, 5C, for blocks set by issuer rules on a card range.",
+   "next_step": "Ask for another card. If it's concentrated in one merchant, check its category code and country",
+   "checks": [
+    "setup",
+    "cross_border",
+    "threeds",
+    "where",
+    "later_success"
+   ],
+   "category": "1"
+  },
+  "R0": {
+   "meaning": "Stop payment order",
+   "decided_by": "cardholder",
+   "note": "The cardholder told the bank to stop one recurring payment.",
+   "next_step": "Don't retry. Contact the customer about the subscription",
+   "checks": [
+    "retried",
+    "setup",
+    "where"
+   ],
+   "category": "1"
+  },
+  "R1": {
+   "meaning": "Revocation of authorization",
+   "decided_by": "cardholder",
+   "note": "The cardholder told the bank to stop all future payments for this agreement with the merchant.",
+   "next_step": "Cancel the recurring payment and contact the customer",
+   "checks": [
+    "retried",
+    "setup",
+    "where"
+   ],
+   "category": "1"
+  },
+  "R3": {
+   "meaning": "Revocation of all authorizations",
+   "decided_by": "cardholder",
+   "note": "The cardholder stopped all recurring payments on the card, at every merchant.",
+   "next_step": "Cancel the recurring payment and ask for another payment method",
+   "checks": [
+    "retried",
+    "setup",
+    "where"
+   ],
+   "category": "1"
+  },
+  "03": {
+   "meaning": "Invalid merchant",
+   "decided_by": "issuer or acquirer",
+   "note": "The issuer doesn't accept this merchant, or the merchant ID isn't set up properly. Visa also tells issuers to use 03 when a card belongs to a restricted program that doesn't cover the merchant.",
+   "next_step": "If it's widespread, check the merchant ID and category code with the acquirer. If it's one card, ask for another",
+   "checks": [
+    "setup",
+    "cross_border",
+    "threeds",
+    "where",
+    "later_success"
+   ],
+   "category": "2"
+  },
+  "19": {
+   "meaning": "Re-enter transaction",
+   "decided_by": "issuer",
+   "note": "A temporary processing problem.",
+   "next_step": "Check that the first attempt really failed, then try again",
+   "checks": [
+    "where",
+    "clock",
+    "later_success",
+    "retried"
+   ],
+   "category": "2"
+  },
+  "39": {
+   "meaning": "No credit account",
+   "decided_by": "issuer",
+   "note": "The payment asked for a credit account, but the card has none.",
+   "next_step": "Have the customer choose another account type or card",
+   "checks": [
+    "velocity",
+    "amount",
+    "expiry",
+    "where",
+    "retried"
+   ],
+   "category": "2"
+  },
+  "51": {
+   "meaning": "Insufficient funds",
+   "decided_by": "cardholder funds",
+   "note": "The balance or credit line can't cover the amount now. It isn't a technical fault. Success depends on timing, so paydays matter. Since 24 October 2026 issuers may no longer use it for zero-amount card checks.",
+   "next_step": "Retry later, ideally around payday, or offer a smaller amount or another card",
+   "checks": [
+    "amount",
+    "later_success",
+    "retried",
+    "where"
+   ],
+   "category": "2"
+  },
+  "52": {
+   "meaning": "No checking account",
+   "decided_by": "issuer",
+   "note": "The payment asked for a checking account, but none is linked to the card.",
+   "next_step": "Have the customer choose another account type or card",
+   "checks": [
+    "velocity",
+    "amount",
+    "expiry",
+    "where",
+    "retried"
+   ],
+   "category": "2"
+  },
+  "53": {
+   "meaning": "No savings account",
+   "decided_by": "issuer",
+   "note": "The payment asked for a savings account, but none is linked to the card.",
+   "next_step": "Have the customer choose another account type or card",
+   "checks": [
+    "velocity",
+    "amount",
+    "expiry",
+    "where",
+    "retried"
+   ],
+   "category": "2"
+  },
+  "59": {
+   "meaning": "Suspected fraud",
+   "decided_by": "issuer",
+   "note": "The issuer's own risk check refused the payment. It had already passed the merchant's fraud checks.",
+   "next_step": "Review the order. If it's genuine, have the customer confirm it with the bank, or authenticate with 3DS",
+   "checks": [
+    "threeds",
+    "cvv",
+    "avs",
+    "velocity",
+    "amount",
+    "cross_border",
+    "later_success",
+    "where"
+   ],
+   "category": "2"
+  },
+  "61": {
+   "meaning": "Exceeds amount limit",
+   "decided_by": "cardholder limit",
+   "note": "The amount is above a daily or per-payment limit on the card. Funds may be available.",
+   "next_step": "Have the customer raise the limit, or try a smaller amount later",
+   "checks": [
+    "amount",
+    "later_success",
+    "retried",
+    "where"
+   ],
+   "category": "2"
+  },
+  "62": {
+   "meaning": "Restricted card",
+   "decided_by": "issuer",
+   "note": "The card can't be used in this region or country, or the issuer has restricted it, for example for risk or overdue payments.",
+   "next_step": "Ask for another card. If one country stands out, compare local and cross-border processing",
+   "checks": [
+    "setup",
+    "cross_border",
+    "threeds",
+    "where",
+    "later_success"
+   ],
+   "category": "2"
+  },
+  "65": {
+   "meaning": "Exceeds usage frequency",
+   "decided_by": "cardholder limit",
+   "note": "The card was used too many times in a period. Repeated retries can cause it. On Mastercard the same number means something else.",
+   "next_step": "Wait before trying again, and check for a retry loop or card testing",
+   "checks": [
+    "velocity",
+    "threeds",
+    "setup",
+    "retried",
+    "where"
+   ],
+   "category": "2"
+  },
+  "75": {
+   "meaning": "PIN tries exceeded",
+   "decided_by": "cardholder",
+   "note": "Too many wrong PINs, so PIN use is locked. Mostly in-store.",
+   "next_step": "Have the customer contact the bank",
+   "checks": [
+    "pin",
+    "setup",
+    "retried",
+    "later_success",
+    "where"
+   ],
+   "category": "2"
+  },
+  "78": {
+   "meaning": "Blocked, first used",
+   "decided_by": "issuer",
+   "note": "A new card that hasn't been activated, or an account that is temporarily blocked.",
+   "next_step": "Have the customer activate or unblock the card, then try again",
+   "checks": [
+    "velocity",
+    "amount",
+    "expiry",
+    "where",
+    "retried"
+   ],
+   "category": "2"
+  },
+  "83": {
+   "meaning": "Fraud or security (Visa use only)",
+   "decided_by": "network",
+   "note": "Visa itself refused the payment because of high fraud risk while standing in for an issuer that didn't answer. New in 2026: the rulebook gives 25 July, and some processors say October.",
+   "next_step": "Review the order. Check whether 91 or 96 rose for the same issuer",
+   "checks": [
+    "threeds",
+    "cvv",
+    "avs",
+    "velocity",
+    "amount",
+    "cross_border",
+    "later_success",
+    "where"
+   ],
+   "category": "2"
+  },
+  "86": {
+   "meaning": "Cannot verify PIN",
+   "decided_by": "issuer",
+   "note": "The bank couldn't check the PIN. It doesn't mean the customer typed it wrong.",
+   "next_step": "Try again without a PIN where allowed, or ask for another card",
+   "checks": [
+    "pin",
+    "setup",
+    "retried",
+    "later_success",
+    "where"
+   ],
+   "category": "2"
+  },
+  "91": {
+   "meaning": "Issuer or switch unavailable",
+   "decided_by": "issuer or network",
+   "note": "No answer from the issuer or the link to it. One bank on every route points to the bank; many banks on one route point to the acquirer.",
+   "next_step": "Retry after a short wait. If it rises, compare routes and contact the acquirer",
+   "checks": [
+    "where",
+    "clock",
+    "later_success",
+    "retried"
+   ],
+   "category": "2"
+  },
+  "93": {
+   "meaning": "Violation of law",
+   "decided_by": "issuer",
+   "note": "A legal restriction stops the payment, for example on a merchant type or country.",
+   "next_step": "Don't keep trying. Check with the acquirer whether this sale is allowed",
+   "checks": [
+    "setup",
+    "cross_border",
+    "threeds",
+    "where",
+    "later_success"
+   ],
+   "category": "2"
+  },
+  "96": {
+   "meaning": "System malfunction",
+   "decided_by": "issuer or network",
+   "note": "A technical fault at the issuer, the network or the link between them.",
+   "next_step": "Retry after a short wait. If it rises on one route, contact the acquirer",
+   "checks": [
+    "where",
+    "clock",
+    "later_success",
+    "retried"
+   ],
+   "category": "2"
+  },
+  "5C": {
+   "meaning": "Blocked or not supported by issuer",
+   "decided_by": "issuer",
+   "note": "An issuer rule blocks this kind of payment for a whole card range or BIN, rather than one customer. Introduced in April 2025 for cases that often came back as 57.",
+   "next_step": "Ask for another card. Split by BIN: one BIN failing everywhere confirms the issuer rule",
+   "checks": [
+    "setup",
+    "cross_border",
+    "threeds",
+    "where",
+    "later_success"
+   ],
+   "category": "2"
+  },
+  "9G": {
+   "meaning": "Blocked by cardholder",
+   "decided_by": "cardholder",
+   "note": "The cardholder set the block, usually with card controls in the bank's app, such as online payments switched off. Introduced in April 2025.",
+   "next_step": "Ask the customer to switch the control off in the bank's app, then try again",
+   "checks": [
+    "setup",
+    "cross_border",
+    "threeds",
+    "where",
+    "later_success"
+   ],
+   "category": "2"
+  },
+  "N3": {
+   "meaning": "Cash service not available",
+   "decided_by": "issuer",
+   "note": "Cash or cash back isn't available for this card or terminal.",
+   "next_step": "Complete the sale without cash",
+   "checks": [
+    "where",
+    "retried"
+   ],
+   "category": "2"
+  },
+  "N4": {
+   "meaning": "Cash request exceeds limit",
+   "decided_by": "cardholder limit",
+   "note": "The cash amount is above the issuer's limit.",
+   "next_step": "Try a smaller cash amount",
+   "checks": [
+    "amount",
+    "later_success",
+    "retried",
+    "where"
+   ],
+   "category": "2"
+  },
+  "54": {
+   "meaning": "Expired card",
+   "decided_by": "cardholder data",
+   "note": "The card has expired, or the expiry date sent is missing or doesn't match the issuer's record.",
+   "next_step": "Get the new date or card. Account updater helps with stored cards",
+   "checks": [
+    "expiry",
+    "where",
+    "retried",
+    "later_success"
+   ],
+   "category": "3"
+  },
+  "55": {
+   "meaning": "Incorrect PIN",
+   "decided_by": "cardholder data",
+   "note": "The PIN is wrong or missing.",
+   "next_step": "Have the customer enter the PIN again",
+   "checks": [
+    "pin",
+    "setup",
+    "retried",
+    "later_success",
+    "where"
+   ],
+   "category": "3"
+  },
+  "82": {
+   "meaning": "Security check failed",
+   "decided_by": "cardholder data",
+   "note": "The chip, CVV or 3DS proof didn't verify. On Mastercard 82 means something else.",
+   "next_step": "Re-enter the security code or authenticate again. If many cards fail, check how 3DS data is sent",
+   "checks": [
+    "cvv",
+    "avs",
+    "threeds",
+    "velocity",
+    "where",
+    "retried"
+   ],
+   "category": "3"
+  },
+  "6P": {
+   "meaning": "Customer identification failed",
+   "decided_by": "cardholder data",
+   "note": "The name or ID details don't match the bank's record. Mostly seen on money transfers through Visa Direct, and unrelated to CVV.",
+   "next_step": "Have the customer correct the details",
+   "checks": [
+    "cvv",
+    "avs",
+    "threeds",
+    "velocity",
+    "where",
+    "retried"
+   ],
+   "category": "3"
+  },
+  "N7": {
+   "meaning": "CVV2 incorrect",
+   "decided_by": "cardholder data",
+   "note": "The three-digit code is wrong. Many of these in a short time suggest card testing.",
+   "next_step": "Have the customer re-enter the code. Check attempts per card and IP address",
+   "checks": [
+    "cvv",
+    "avs",
+    "threeds",
+    "velocity",
+    "where",
+    "retried"
+   ],
+   "category": "3"
+  },
+  "01": {
+   "meaning": "Refer to issuer",
+   "decided_by": "issuer",
+   "note": "The issuer wants to be contacted before it decides. It gives no real reason.",
+   "next_step": "Have the customer contact the bank",
+   "checks": [
+    "later_success",
+    "amount",
+    "where"
+   ],
+   "category": "4"
+  },
+  "02": {
+   "meaning": "Refer to issuer, special condition",
+   "decided_by": "issuer",
+   "note": "As 01, but because of something specific to the account.",
+   "next_step": "Have the customer contact the bank",
+   "checks": [
+    "later_success",
+    "amount",
+    "where"
+   ],
+   "category": "4"
+  },
+  "05": {
+   "meaning": "Do not honor",
+   "decided_by": "issuer",
+   "note": "A refusal with no reason given. The catch-all: some providers also bundle rarer codes into it, so look for an original response code. Rule out CVV, expiry, address, 3DS, PIN and retries. What is left is most likely lack of funds or suspected fraud. Visa tells issuers to use it only when no other code fits.",
+   "next_step": "Run the 05 breakdown, then split what remains by issuer or BIN",
+   "checks": [
+    "cvv",
+    "avs",
+    "expiry",
+    "threeds",
+    "pin",
+    "velocity",
+    "amount",
+    "cross_border",
+    "later_success",
+    "setup",
+    "where",
+    "retried"
+   ],
+   "category": "4"
+  },
+  "06": {
+   "meaning": "Error",
+   "decided_by": "issuer",
+   "note": "A general processing error at the issuer, with no detail.",
+   "next_step": "Try again once, then ask for another card",
+   "checks": [
+    "where",
+    "clock",
+    "later_success",
+    "retried"
+   ],
+   "category": "4"
+  },
+  "13": {
+   "meaning": "Invalid amount",
+   "decided_by": "issuer or acquirer",
+   "note": "The amount is badly formatted or not accepted, such as too high, too low or wrong decimals. It's also seen on debit and prepaid cards that aren't enabled for online use.",
+   "next_step": "If it's widespread, check amount and currency formatting. Otherwise ask for another card",
+   "checks": [
+    "amount",
+    "setup",
+    "where",
+    "retried"
+   ],
+   "category": "4"
+  },
+  "21": {
+   "meaning": "No action taken",
+   "decided_by": "issuer or processor",
+   "note": "A generic soft decline: the requested action was not carried out. It is not a funds or fraud answer. Typical causes are a reversal or void that could not be completed, a short timeout, or a reference that did not match the original transaction.",
+   "next_step": "Confirm what happened to the original payment before retrying, refunding or shipping. One clean retry is fine once no valid payment exists. If it repeats, reconcile gateway and processor records",
+   "checks": [
+    "money_moved",
+    "sequence",
+    "setup",
+    "where",
+    "retried"
+   ],
+   "category": "4"
+  },
+  "28": {
+   "meaning": "File temporarily unavailable",
+   "decided_by": "issuer",
+   "note": "The issuer's records couldn't be reached for a moment.",
+   "next_step": "Try again later",
+   "checks": [
+    "where",
+    "clock",
+    "later_success",
+    "retried"
+   ],
+   "category": "4"
+  },
+  "58": {
+   "meaning": "Not permitted at terminal",
+   "decided_by": "acquirer or issuer",
+   "note": "The terminal or merchant isn't allowed to run this type of payment, or the issuer restricts it.",
+   "next_step": "Check the merchant and terminal setup with the acquirer",
+   "checks": [
+    "setup",
+    "cross_border",
+    "threeds",
+    "where",
+    "later_success"
+   ],
+   "category": "4"
+  },
+  "63": {
+   "meaning": "Security violation",
+   "decided_by": "issuer",
+   "note": "The issuer flagged a security problem. The code doesn't say which check failed.",
+   "next_step": "Ask the acquirer which check failed. Check the 3DS and CVV results",
+   "checks": [
+    "threeds",
+    "cvv",
+    "avs",
+    "velocity",
+    "amount",
+    "cross_border",
+    "later_success",
+    "where"
+   ],
+   "category": "4"
+  },
+  "64": {
+   "meaning": "Fails anti-money-laundering rule",
+   "decided_by": "issuer",
+   "note": "The payment doesn't meet an anti-money-laundering requirement.",
+   "next_step": "Check with the acquirer before trying again",
+   "checks": [
+    "threeds",
+    "cvv",
+    "avs",
+    "velocity",
+    "amount",
+    "cross_border",
+    "later_success",
+    "where"
+   ],
+   "category": "4"
+  },
+  "70": {
+   "meaning": "PIN required",
+   "decided_by": "issuer",
+   "note": "The issuer wants a PIN, mostly on contactless payments. Category 3 in Europe and CEMEA.",
+   "next_step": "Have the customer insert the card and enter the PIN",
+   "checks": [
+    "pin",
+    "setup",
+    "retried",
+    "later_success",
+    "where"
+   ],
+   "category": "4",
+   "category_note": "3 in Europe and CEMEA, 4 elsewhere"
+  },
+  "92": {
+   "meaning": "Cannot be routed",
+   "decided_by": "network",
+   "note": "The network can't find where to send the payment. Often a wrong or test card number, or an out-of-date routing table.",
+   "next_step": "Check the number. If real cards are affected, check routing tables",
+   "checks": [
+    "where",
+    "clock",
+    "later_success",
+    "retried"
+   ],
+   "category": "4"
+  },
+  "94": {
+   "meaning": "Duplicate transaction",
+   "decided_by": "network",
+   "note": "The network thinks it has already seen this payment.",
+   "next_step": "Check the result of the first attempt before sending anything",
+   "checks": [
+    "money_moved",
+    "retried",
+    "where"
+   ],
+   "category": "4"
+  },
+  "1A": {
+   "meaning": "Customer authentication required",
+   "decided_by": "issuer",
+   "note": "A soft decline: the issuer wants the customer to authenticate, usually because an exemption was requested or 3DS was skipped. It's the issuer's choice, not a 3DS failure. Category 3 in Europe and CEMEA.",
+   "next_step": "Send it again with 3DS and a mandatory challenge. A plain retry will fail again",
+   "checks": [
+    "threeds",
+    "setup",
+    "where",
+    "retried"
+   ],
+   "category": "4",
+   "category_note": "3 in Europe and CEMEA, 4 elsewhere"
+  },
+  "Q1": {
+   "meaning": "Card authentication failed",
+   "decided_by": "issuer",
+   "note": "Chip, contactless or online card authentication failed.",
+   "next_step": "Try another way to pay, such as inserting the card",
+   "checks": [
+    "threeds",
+    "setup",
+    "where"
+   ],
+   "category": "4"
+  },
+  "Z3": {
+   "meaning": "Declined offline",
+   "decided_by": "terminal",
+   "note": "The terminal couldn't connect and refused the payment by itself. The issuer never saw it.",
+   "next_step": "Check the terminal's connection, then try again",
+   "checks": [
+    "where",
+    "clock",
+    "later_success",
+    "retried"
+   ],
+   "category": "4"
+  },
+  "Z5": {
+   "meaning": "Valid account, amount not supported",
+   "decided_by": "issuer",
+   "note": "The account is valid, but the issuer won't approve this amount. Visa's October 2026 table no longer lists Z5 by name, so it falls under the generic category.",
+   "next_step": "Try a smaller amount or another card",
+   "checks": [
+    "amount",
+    "later_success",
+    "retried",
+    "where"
+   ],
+   "category": "4"
+  },
+  "N5": {
+   "meaning": "Not eligible for resubmission",
+   "decided_by": "network or processor",
+   "note": "The retry falls outside the resubmission rules: sent after the allowed number of days, or the original payment is not of a kind that can be resubmitted. The gateway or acquirer can also reject it before it reaches the network.",
+   "next_step": "Stop resubmitting the old authorization. Start a new payment with the customer, or ask for another card, and review the retry schedule. A new payment is not a way around the 20-attempt limit",
+   "checks": [
+    "resubmission",
+    "sequence",
+    "setup",
+    "where"
+   ],
+   "category": "4",
+   "retry": "Don't resubmit the same authorization. A new payment with the customer is allowed, within 20 attempts in 30 days"
+  },
+  "N8": {
+   "meaning": "Exceeds preauthorized amount",
+   "decided_by": "issuer",
+   "note": "The final amount is higher than the amount approved earlier, as with fuel or hotels.",
+   "next_step": "Check the original approval. Request an increase where the merchant type allows it",
+   "checks": [
+    "sequence",
+    "setup",
+    "retried",
+    "where"
+   ],
+   "category": "4"
+  }
+ },
+ "mastercard": {
+  "01": {
+   "meaning": "Refer to issuer",
+   "decided_by": "issuer",
+   "note": "The issuer wants the cardholder to make contact before it decides. It gives no real reason.",
+   "next_step": "Have the customer contact the bank",
+   "checks": [
+    "advice",
+    "later_success",
+    "amount",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "03": {
+   "meaning": "Invalid merchant",
+   "decided_by": "issuer or acquirer",
+   "note": "The issuer doesn't accept this merchant, or the merchant ID isn't set up properly.",
+   "next_step": "If it's widespread, check the merchant ID and category code with the acquirer",
+   "checks": [
+    "advice",
+    "setup",
+    "cross_border",
+    "threeds",
+    "where",
+    "later_success"
+   ],
+   "never_retry_same_details": false
+  },
+  "04": {
+   "meaning": "Capture card",
+   "decided_by": "issuer",
+   "note": "The issuer wants the card taken out of use.",
+   "next_step": "Stop. Ask for another card",
+   "checks": [
+    "advice",
+    "retried",
+    "setup",
+    "where"
+   ],
+   "never_retry_same_details": true
+  },
+  "05": {
+   "meaning": "Do not honor",
+   "decided_by": "issuer",
+   "note": "A refusal with no reason given. The catch-all: some providers also bundle rarer codes into it, so look for an original response code. Rule out CVV, expiry, address, 3DS, PIN and retries. What is left is most likely lack of funds or suspected fraud. The advice code often says more than the 05.",
+   "next_step": "Read the advice code, run the 05 breakdown, then split what remains by issuer or BIN",
+   "checks": [
+    "advice",
+    "cvv",
+    "avs",
+    "expiry",
+    "threeds",
+    "pin",
+    "velocity",
+    "amount",
+    "cross_border",
+    "later_success",
+    "setup",
+    "where",
+    "retried"
+   ],
+   "never_retry_same_details": false
+  },
+  "06": {
+   "meaning": "Error",
+   "decided_by": "issuer",
+   "note": "A general processing error at the issuer, with no detail.",
+   "next_step": "Try again once, then ask for another card",
+   "checks": [
+    "advice",
+    "where",
+    "clock",
+    "later_success",
+    "retried"
+   ],
+   "never_retry_same_details": false
+  },
+  "12": {
+   "meaning": "Invalid transaction",
+   "decided_by": "issuer",
+   "note": "The issuer doesn't allow this type of transaction on the card. If many cards are affected, the transaction may be sent with the wrong type or flags.",
+   "next_step": "Ask for another card. If it's widespread, check the integration",
+   "checks": [
+    "advice",
+    "setup",
+    "cross_border",
+    "threeds",
+    "where",
+    "later_success"
+   ],
+   "never_retry_same_details": false
+  },
+  "13": {
+   "meaning": "Invalid amount",
+   "decided_by": "issuer or acquirer",
+   "note": "The amount is badly formatted or not accepted. It's also seen on debit and prepaid cards that aren't enabled for online use.",
+   "next_step": "If it's widespread, check amount and currency formatting",
+   "checks": [
+    "advice",
+    "amount",
+    "setup",
+    "where",
+    "retried"
+   ],
+   "never_retry_same_details": false
+  },
+  "14": {
+   "meaning": "Invalid card number",
+   "decided_by": "issuer",
+   "note": "The number doesn't match any account. Online, Mastercard often replaces it with 79 or 83.",
+   "next_step": "Have the customer re-enter the number. Never resend the same one",
+   "checks": [
+    "advice",
+    "velocity",
+    "amount",
+    "expiry",
+    "where",
+    "retried"
+   ],
+   "never_retry_same_details": true
+  },
+  "15": {
+   "meaning": "Invalid issuer",
+   "decided_by": "network",
+   "note": "The first digits don't belong to any known issuer.",
+   "next_step": "Have the customer check the number. If valid cards are hit, check BIN tables",
+   "checks": [
+    "advice",
+    "velocity",
+    "amount",
+    "expiry",
+    "where",
+    "retried"
+   ],
+   "never_retry_same_details": true
+  },
+  "30": {
+   "meaning": "Format error",
+   "decided_by": "acquirer or merchant",
+   "note": "A field in the message is missing or badly formatted, so the issuer couldn't read it. With advice code 04 it points to token data.",
+   "next_step": "Check recent releases and the data sent. Retrying unchanged won't help",
+   "checks": [
+    "advice",
+    "amount",
+    "setup",
+    "where",
+    "retried"
+   ],
+   "never_retry_same_details": false
+  },
+  "34": {
+   "meaning": "Suspected fraud",
+   "decided_by": "issuer",
+   "note": "The issuer suspects fraud.",
+   "next_step": "Review the order. Ask for another card",
+   "checks": [
+    "advice",
+    "threeds",
+    "cvv",
+    "avs",
+    "velocity",
+    "amount",
+    "cross_border",
+    "later_success",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "41": {
+   "meaning": "Lost card",
+   "decided_by": "issuer",
+   "note": "The cardholder reported the card lost.",
+   "next_step": "Stop charging the card and ask for another",
+   "checks": [
+    "advice",
+    "retried",
+    "setup",
+    "where"
+   ],
+   "never_retry_same_details": true
+  },
+  "43": {
+   "meaning": "Stolen card",
+   "decided_by": "issuer",
+   "note": "The cardholder reported the card stolen. Online, Mastercard often replaces it with 83.",
+   "next_step": "Stop, ask for another card and review the order",
+   "checks": [
+    "advice",
+    "retried",
+    "setup",
+    "where"
+   ],
+   "never_retry_same_details": true
+  },
+  "46": {
+   "meaning": "Closed account",
+   "decided_by": "issuer",
+   "note": "The account no longer exists.",
+   "next_step": "Stop charging the card and ask for another",
+   "checks": [
+    "advice",
+    "retried",
+    "setup",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "51": {
+   "meaning": "Insufficient funds or over limit",
+   "decided_by": "cardholder funds",
+   "note": "The balance or credit line can't cover the amount now. Advice codes 24 to 30 say how long to wait.",
+   "next_step": "Retry after the wait in the advice code, or ask for another card",
+   "checks": [
+    "advice",
+    "amount",
+    "later_success",
+    "retried",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "54": {
+   "meaning": "Expired card",
+   "decided_by": "cardholder data",
+   "note": "The card has expired or the date is wrong. Online, Mastercard often replaces it with 79. Mastercard treats it as a hard decline for the same number and date.",
+   "next_step": "Get the new date or card",
+   "checks": [
+    "advice",
+    "expiry",
+    "where",
+    "retried",
+    "later_success"
+   ],
+   "never_retry_same_details": true
+  },
+  "55": {
+   "meaning": "Incorrect PIN",
+   "decided_by": "cardholder data",
+   "note": "The PIN is wrong.",
+   "next_step": "Have the customer enter the PIN again",
+   "checks": [
+    "advice",
+    "pin",
+    "setup",
+    "retried",
+    "later_success",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "57": {
+   "meaning": "Not permitted to issuer or cardholder",
+   "decided_by": "issuer",
+   "note": "The issuer restricts this type of payment on the card. Online, Mastercard often replaces it with 82.",
+   "next_step": "Ask for another card",
+   "checks": [
+    "advice",
+    "setup",
+    "cross_border",
+    "threeds",
+    "where",
+    "later_success"
+   ],
+   "never_retry_same_details": false
+  },
+  "58": {
+   "meaning": "Not permitted to acquirer or terminal",
+   "decided_by": "acquirer or issuer",
+   "note": "The merchant or terminal isn't allowed to run this type of payment, or the issuer blocks it, for example for international use.",
+   "next_step": "Check the merchant setup with the acquirer",
+   "checks": [
+    "advice",
+    "setup",
+    "cross_border",
+    "threeds",
+    "where",
+    "later_success"
+   ],
+   "never_retry_same_details": false
+  },
+  "59": {
+   "meaning": "Suspected fraud",
+   "decided_by": "issuer",
+   "note": "The issuer's own risk check refused the payment. It had already passed the merchant's fraud checks.",
+   "next_step": "Review the order. If it's genuine, have the customer confirm it with the bank",
+   "checks": [
+    "advice",
+    "threeds",
+    "cvv",
+    "avs",
+    "velocity",
+    "amount",
+    "cross_border",
+    "later_success",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "61": {
+   "meaning": "Exceeds amount limit",
+   "decided_by": "cardholder limit",
+   "note": "The amount is above a limit on the card. Funds may be available.",
+   "next_step": "Have the customer raise the limit, or try a smaller amount later",
+   "checks": [
+    "advice",
+    "amount",
+    "later_success",
+    "retried",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "62": {
+   "meaning": "Restricted card",
+   "decided_by": "issuer",
+   "note": "The card is restricted, for example by region, embargo, risk or overdue payments. Online, Mastercard often replaces it with 82.",
+   "next_step": "Ask for another card",
+   "checks": [
+    "advice",
+    "setup",
+    "cross_border",
+    "threeds",
+    "where",
+    "later_success"
+   ],
+   "never_retry_same_details": false
+  },
+  "63": {
+   "meaning": "Security violation",
+   "decided_by": "issuer",
+   "note": "The issuer flagged a security problem: online a 3DS or other security check, in-store possibly PIN handling. The code doesn't say which.",
+   "next_step": "Ask the acquirer which check failed",
+   "checks": [
+    "advice",
+    "threeds",
+    "cvv",
+    "avs",
+    "velocity",
+    "amount",
+    "cross_border",
+    "later_success",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "65": {
+   "meaning": "Authentication required (online, Europe) or too many uses",
+   "decided_by": "issuer",
+   "note": "Two meanings. For online payments in Europe, Mastercard allows 65 only as a soft decline asking for authentication. Elsewhere, and in-store, it's a usage limit.",
+   "next_step": "Online in Europe: send again with 3DS and a mandatory challenge. Otherwise wait",
+   "checks": [
+    "advice",
+    "velocity",
+    "threeds",
+    "setup",
+    "retried",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "70": {
+   "meaning": "Contact card issuer",
+   "decided_by": "issuer",
+   "note": "The issuer wants to talk to the cardholder.",
+   "next_step": "Have the customer contact the bank",
+   "checks": [
+    "advice",
+    "pin",
+    "setup",
+    "retried",
+    "later_success",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "71": {
+   "meaning": "PIN not changed",
+   "decided_by": "issuer",
+   "note": "The issuer wants a PIN change or reset that has not been completed, often on a new or reset card, or a PIN change attempt failed.",
+   "next_step": "Have the customer update the PIN with the bank or use another card. Do not retry until then",
+   "checks": [
+    "advice",
+    "pin",
+    "setup",
+    "retried",
+    "later_success",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "72": {
+   "meaning": "Account not yet activated",
+   "decided_by": "issuer",
+   "note": "A new card that hasn't been activated or unblocked.",
+   "next_step": "Have the customer activate the card, then try again",
+   "checks": [
+    "advice",
+    "velocity",
+    "amount",
+    "expiry",
+    "where",
+    "retried"
+   ],
+   "never_retry_same_details": false
+  },
+  "75": {
+   "meaning": "PIN tries exceeded",
+   "decided_by": "cardholder",
+   "note": "Too many wrong PINs, so PIN use is locked. Mostly in-store.",
+   "next_step": "Have the customer contact the bank",
+   "checks": [
+    "advice",
+    "pin",
+    "setup",
+    "retried",
+    "later_success",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "76": {
+   "meaning": "Invalid \"to\" account",
+   "decided_by": "issuer",
+   "note": "The destination account is wrong, missing or not able to receive this transfer. Seen on payouts and account transfers rather than normal card purchases. Often a typo or a wrong field mapping. In Mastercard Pay with Rewards it can mean the amount is under the minimum. On Visa, 76 is a reversal that matches no payment.",
+   "next_step": "Confirm the destination account and the field mapping. Retry only once fixed",
+   "checks": [
+    "advice",
+    "setup",
+    "where",
+    "retried"
+   ],
+   "never_retry_same_details": false
+  },
+  "77": {
+   "meaning": "Invalid \"from\" account",
+   "decided_by": "issuer",
+   "note": "The funding account is wrong, closed or not linked for this kind of transfer. Often an outdated stored method or a wrong field mapping.",
+   "next_step": "Check the source account and field mapping. Retry only once fixed",
+   "checks": [
+    "advice",
+    "setup",
+    "where",
+    "retried"
+   ],
+   "never_retry_same_details": false
+  },
+  "78": {
+   "meaning": "Invalid or nonexistent account",
+   "decided_by": "issuer",
+   "note": "The account doesn't exist or isn't fully activated.",
+   "next_step": "Have the customer contact the bank or use another card",
+   "checks": [
+    "advice",
+    "where",
+    "later_success"
+   ],
+   "never_retry_same_details": false
+  },
+  "79": {
+   "meaning": "Lifecycle",
+   "decided_by": "network",
+   "note": "A broad Mastercard code for card details that are out of date. It replaces 14 and 54 for online payments. The advice code tells you what to do.",
+   "next_step": "01: get updated details first. 03: stop",
+   "checks": [
+    "advice",
+    "expiry",
+    "retried",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "80": {
+   "meaning": "System unavailable",
+   "decided_by": "issuer or network",
+   "note": "The issuer's system couldn't be reached.",
+   "next_step": "Retry after a short wait",
+   "checks": [
+    "advice",
+    "where",
+    "clock",
+    "later_success",
+    "retried"
+   ],
+   "never_retry_same_details": false
+  },
+  "81": {
+   "meaning": "Domestic debit not allowed",
+   "decided_by": "issuer or network",
+   "note": "The debit payment is not allowed as submitted: the card is not enabled for this type or channel, or regional routing rules do not allow it. On the French CB network, code 81 is also linked to online payments without authentication, so check 3DS there.",
+   "next_step": "Do not resend it unchanged. Check debit routing and 3DS, or ask for another card",
+   "checks": [
+    "advice",
+    "setup",
+    "threeds",
+    "where",
+    "retried"
+   ],
+   "never_retry_same_details": false
+  },
+  "82": {
+   "meaning": "Policy",
+   "decided_by": "network",
+   "note": "A broad Mastercard code for payments the issuer's policy doesn't allow. It replaces 57 and 62 for online payments. On Visa 82 means a failed security check.",
+   "next_step": "01: get updated details first. 02: try later. 03: stop",
+   "checks": [
+    "advice",
+    "setup",
+    "cross_border",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "83": {
+   "meaning": "Fraud or security",
+   "decided_by": "network",
+   "note": "A broad Mastercard code for fraud or security. It replaces 14 and 43 for online payments. The advice code separates cases worth authenticating from real fraud.",
+   "next_step": "01: check the details and send again with 3DS. 03: stop",
+   "checks": [
+    "advice",
+    "threeds",
+    "cvv",
+    "avs",
+    "velocity",
+    "amount",
+    "cross_border",
+    "later_success",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "84": {
+   "meaning": "Invalid authorization life cycle",
+   "decided_by": "network",
+   "note": "The request does not fit the stage the payment is in: a follow-up, capture or reversal sent out of order, or an authorization used after it expired.",
+   "next_step": "Fix the order and timing of the messages, and read the advice code, before sending again",
+   "checks": [
+    "advice",
+    "sequence",
+    "setup",
+    "retried",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "86": {
+   "meaning": "PIN validation not possible",
+   "decided_by": "issuer",
+   "note": "The bank couldn't check the PIN. It doesn't mean the customer typed it wrong.",
+   "next_step": "Try without a PIN where allowed, or ask for another card",
+   "checks": [
+    "advice",
+    "pin",
+    "setup",
+    "retried",
+    "later_success",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "88": {
+   "meaning": "Cryptographic failure",
+   "decided_by": "issuer",
+   "note": "A security value didn't verify: in-store the chip or PIN data, online possibly the 3DS result.",
+   "next_step": "Have the customer authenticate again. If it's widespread, check how 3DS data is sent",
+   "checks": [
+    "advice",
+    "threeds",
+    "setup",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "89": {
+   "meaning": "Unacceptable PIN, retry allowed",
+   "decided_by": "issuer",
+   "note": "The issuer rejected the PIN: mistyped, a short entry problem, or a PIN that its rules do not accept.",
+   "next_step": "Have the customer enter the PIN again. Do not retry automatically",
+   "checks": [
+    "advice",
+    "pin",
+    "setup",
+    "retried",
+    "later_success",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "90": {
+   "meaning": "Cutoff in progress",
+   "decided_by": "network",
+   "note": "The system was in its end-of-day process.",
+   "next_step": "Wait, then try again",
+   "checks": [
+    "advice",
+    "where",
+    "clock",
+    "later_success",
+    "retried"
+   ],
+   "never_retry_same_details": false
+  },
+  "91": {
+   "meaning": "Issuer unavailable",
+   "decided_by": "issuer or network",
+   "note": "No answer from the issuer or the link to it. One bank on every route points to the bank; many banks on one route point to the acquirer.",
+   "next_step": "Retry after a short wait. If it rises, compare routes and contact the acquirer",
+   "checks": [
+    "advice",
+    "where",
+    "clock",
+    "later_success",
+    "retried"
+   ],
+   "never_retry_same_details": false
+  },
+  "92": {
+   "meaning": "Unable to route",
+   "decided_by": "network",
+   "note": "The network can't find where to send the payment. Often a wrong or test card number, or an out-of-date routing table.",
+   "next_step": "Check the number. If real cards are affected, check routing tables",
+   "checks": [
+    "advice",
+    "where",
+    "clock",
+    "later_success",
+    "retried"
+   ],
+   "never_retry_same_details": false
+  },
+  "93": {
+   "meaning": "Violation of law",
+   "decided_by": "issuer",
+   "note": "A legal restriction stops the payment.",
+   "next_step": "Don't keep trying. Check with the acquirer",
+   "checks": [
+    "advice",
+    "setup",
+    "cross_border",
+    "threeds",
+    "where",
+    "later_success"
+   ],
+   "never_retry_same_details": false
+  },
+  "94": {
+   "meaning": "Duplicate transaction",
+   "decided_by": "network",
+   "note": "The network thinks it has already seen this payment.",
+   "next_step": "Check the result of the first attempt before sending anything",
+   "checks": [
+    "advice",
+    "money_moved",
+    "retried",
+    "where"
+   ],
+   "never_retry_same_details": false
+  },
+  "96": {
+   "meaning": "System error",
+   "decided_by": "issuer or network",
+   "note": "A technical fault at the issuer, the network or the link between them.",
+   "next_step": "Retry after a short wait. If it rises on one route, contact the acquirer",
+   "checks": [
+    "advice",
+    "where",
+    "clock",
+    "later_success",
+    "retried"
+   ],
+   "never_retry_same_details": false
+  },
+  "1Z": {
+   "meaning": "Authorization system unavailable",
+   "decided_by": "issuer or network",
+   "note": "The authorization or issuer system didn't work. Treat it like 91.",
+   "next_step": "Retry after a short wait",
+   "checks": [
+    "advice",
+    "where",
+    "clock",
+    "later_success",
+    "retried"
+   ],
+   "never_retry_same_details": false
+  }
+ },
+ "mastercard_advice": {
+  "01": {
+   "meaning": "New account information available",
+   "rule": "fix",
+   "wait_hours": 0,
+   "checks": [
+    "expiry",
+    "retried"
+   ],
+   "note": "The card details are out of date and newer ones may exist. With 83 it means authenticating may help.",
+   "next_step": "Update the card through account updater or the customer before trying again"
+  },
+  "02": {
+   "meaning": "Cannot approve now, try later",
+   "rule": "wait_suggested",
+   "wait_hours": 72,
+   "checks": [
+    "retried",
+    "later_success"
+   ],
+   "note": "A temporary refusal, often funds or limits. PayPal and Solidgate suggest waiting 72 hours; it isn't a Mastercard deadline.",
+   "next_step": "Try again after about three days"
+  },
+  "03": {
+   "meaning": "Do not try again",
+   "rule": "never",
+   "wait_hours": 0,
+   "checks": [
+    "retried",
+    "where"
+   ],
+   "note": "The account is closed or the payment looks fraudulent. Another try within 30 days can be charged.",
+   "next_step": "Stop. Ask for another payment method"
+  },
+  "04": {
+   "meaning": "Token requirements not fulfilled",
+   "rule": "fix",
+   "wait_hours": 0,
+   "checks": [
+    "setup",
+    "where"
+   ],
+   "note": "The payment used a network token without meeting the rules for that token type.",
+   "next_step": "Check the token setup with the PSP"
+  },
+  "05": {
+   "meaning": "Negotiated value not approved",
+   "rule": "no_same",
+   "wait_hours": 0,
+   "checks": [
+    "amount",
+    "retried",
+    "where"
+   ],
+   "note": "The issuer did not accept the amount or terms sent. This is an advice code and is not the same as response code 05.",
+   "next_step": "Do not resend the same value. Check amount, currency and terms, or offer another payment method"
+  },
+  "06": {
+   "meaning": "Original transaction approved",
+   "rule": "info",
+   "wait_hours": 0,
+   "checks": [
+    "where",
+    "retried"
+   ],
+   "note": "A status answer for payouts (Mastercard Send and gaming), sent with code 94.",
+   "next_step": "No retry needed"
+  },
+  "07": {
+   "meaning": "Original transaction declined",
+   "rule": "info",
+   "wait_hours": 0,
+   "checks": [
+    "where",
+    "retried"
+   ],
+   "note": "A status answer for payouts, sent with code 94.",
+   "next_step": "Treat the first payout as declined"
+  },
+  "08": {
+   "meaning": "Original transaction status unknown",
+   "rule": "info",
+   "wait_hours": 0,
+   "checks": [
+    "where",
+    "retried"
+   ],
+   "note": "A status answer for payouts, sent with code 94.",
+   "next_step": "Check with the acquirer before sending again"
+  },
+  "21": {
+   "meaning": "Payment cancellation",
+   "rule": "never",
+   "wait_hours": 0,
+   "checks": [
+    "retried",
+    "where"
+   ],
+   "note": "The cardholder cancelled the agreement, usually a subscription. Another try within 30 days can be charged.",
+   "next_step": "Stop and cancel the recurring payment"
+  },
+  "22": {
+   "meaning": "Merchant doesn't qualify for product code",
+   "rule": "fix",
+   "wait_hours": 0,
+   "checks": [
+    "setup",
+    "where"
+   ],
+   "note": "The payment asked for a product or feature, such as instalments, that the merchant is not enabled for. Not the same as response code 22 (suspected malfunction).",
+   "next_step": "Send it as a standard payment, or have the acquirer enable the product"
+  },
+  "24": {
+   "meaning": "Retry after 1 hour",
+   "rule": "wait",
+   "wait_hours": 1,
+   "checks": [
+    "retried",
+    "later_success"
+   ],
+   "note": "Mastercard's estimate of when funds will be available. Mostly with code 51.",
+   "next_step": "Wait at least 1 hour"
+  },
+  "25": {
+   "meaning": "Retry after 24 hours",
+   "rule": "wait",
+   "wait_hours": 24,
+   "checks": [
+    "retried",
+    "later_success"
+   ],
+   "note": "Mastercard's estimate of when funds will be available. Mostly with code 51.",
+   "next_step": "Wait at least 24 hours"
+  },
+  "26": {
+   "meaning": "Retry after 2 days",
+   "rule": "wait",
+   "wait_hours": 48,
+   "checks": [
+    "retried",
+    "later_success"
+   ],
+   "note": "Mastercard's estimate of when funds will be available. Mostly with code 51.",
+   "next_step": "Wait at least 2 days"
+  },
+  "27": {
+   "meaning": "Retry after 4 days",
+   "rule": "wait",
+   "wait_hours": 96,
+   "checks": [
+    "retried",
+    "later_success"
+   ],
+   "note": "Mastercard's estimate of when funds will be available. Mostly with code 51.",
+   "next_step": "Wait at least 4 days"
+  },
+  "28": {
+   "meaning": "Retry after 6 days",
+   "rule": "wait",
+   "wait_hours": 144,
+   "checks": [
+    "retried",
+    "later_success"
+   ],
+   "note": "Mastercard's estimate of when funds will be available. Mostly with code 51.",
+   "next_step": "Wait at least 6 days"
+  },
+  "29": {
+   "meaning": "Retry after 8 days",
+   "rule": "wait",
+   "wait_hours": 192,
+   "checks": [
+    "retried",
+    "later_success"
+   ],
+   "note": "Mastercard's estimate of when funds will be available. Mostly with code 51.",
+   "next_step": "Wait at least 8 days"
+  },
+  "30": {
+   "meaning": "Retry after 10 days",
+   "rule": "wait",
+   "wait_hours": 240,
+   "checks": [
+    "retried",
+    "later_success"
+   ],
+   "note": "Mastercard's estimate of when funds will be available. Mostly with code 51.",
+   "next_step": "Wait at least 10 days"
+  },
+  "40": {
+   "meaning": "Non-reloadable prepaid card",
+   "rule": "info",
+   "wait_hours": 0,
+   "checks": [
+    "where",
+    "retried"
+   ],
+   "note": "The card can't be topped up, so once empty it will keep failing. Risky for subscriptions.",
+   "next_step": "Ask for another card for future payments"
+  },
+  "41": {
+   "meaning": "Single-use virtual card",
+   "rule": "info",
+   "wait_hours": 0,
+   "checks": [
+    "where",
+    "retried"
+   ],
+   "note": "The number works once, so later charges will fail.",
+   "next_step": "Ask for another card for future payments"
+  },
+  "42": {
+   "meaning": "Sanctions score limit exceeded",
+   "rule": "no_auto",
+   "wait_hours": 0,
+   "checks": [
+    "retried",
+    "cross_border",
+    "where"
+   ],
+   "note": "The sanctions screening score passed the allowed limit. Treat it as a compliance decline, not a technical or funds one.",
+   "next_step": "Do not retry automatically. Use the processor's compliance review, or ask for another payment method"
+  },
+  "43": {
+   "meaning": "Multi-use virtual card",
+   "rule": "info",
+   "wait_hours": 0,
+   "checks": [
+    "where",
+    "retried"
+   ],
+   "note": "A virtual number that can be used more than once. Information only.",
+   "next_step": "Use the decline code to decide"
+  },
+  "44": {
+   "meaning": "Processing in progress",
+   "rule": "status_first",
+   "wait_hours": 0,
+   "checks": [
+    "later_success",
+    "retried",
+    "where"
+   ],
+   "note": "The payment is still being processed, so this is not a final refusal.",
+   "next_step": "Check the final status before trying again, and read the main response code with it"
+  },
+  "45": {
+   "meaning": "Retry with PIN",
+   "rule": "fix",
+   "wait_hours": 0,
+   "checks": [
+    "pin",
+    "setup",
+    "retried"
+   ],
+   "note": "The issuer requires a PIN, mostly on Maestro payments sent without one.",
+   "next_step": "Send it again with a PIN. If the channel has no PIN entry, ask for another card"
+  },
+  "90": {
+   "meaning": "Issuer decided",
+   "rule": "info",
+   "wait_hours": 0,
+   "checks": [
+    "where",
+    "retried"
+   ],
+   "note": "The issuer made the decision and gave no advice.",
+   "next_step": "Use the decline code to decide"
+  },
+  "99": {
+   "meaning": "Mastercard decided",
+   "rule": "info",
+   "wait_hours": 0,
+   "checks": [
+    "where",
+    "retried"
+   ],
+   "note": "Mastercard made the decision on the network side and gave no advice.",
+   "next_step": "Use the decline code to decide"
+  }
+ },
+ "sources": [
+  {
+   "what": "Visa Core Rules, 24 October 2026, Table 7-2 (categories, 20-attempt limit)",
+   "url": "https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf"
+  },
+  {
+   "what": "PayPal, 15 May 2026 (Mastercard limits, how retries are matched, fees)",
+   "url": "https://www.paypal.com/us/brc/article/avoid-excessive-retries-penalties"
+  },
+  {
+   "what": "Wells Fargo pass-through fees (Mastercard attempt limits)",
+   "url": "https://www.wellsfargo.com/assets/pdf/small-business/merchant/merchant-passthrough-fees.pdf"
+  },
+  {
+   "what": "TabaPay (advice codes, and what 79, 82 and 83 replace)",
+   "url": "https://developers.tabapay.com/docs/merchant-advice-code-mac"
+  },
+  {
+   "what": "Mastercard developer site (response codes)",
+   "url": "https://developer.mastercard.com/mastercard-send-disbursements/documentation/response-error-codes/network-response-codes/"
+  },
+  {
+   "what": "Mastercard notice AN 2723 (65 for online payments in Europe)",
+   "url": "https://www.aibms.com/wp-content/uploads/2025/07/AN-2723-Revised-Standards-for-Europe-Region-PSD2-RTS-Compliance-for-Remote-Electronic-Transactions-09-Feb-2022-1-1.pdf"
+  },
+  {
+   "what": "Cielo (Visa 5C and 9G)",
+   "url": "https://docs.cielo.com.br/ecommerce-cielo-en/changelog/new-retry-codes-for-visa-5c-e-9g"
+  },
+  {
+   "what": "Airwallex (issuer response codes)",
+   "url": "https://www.airwallex.com/docs/payments/troubleshooting/response-codes/issuer-response-codes"
+  },
+  {
+   "what": "Adyen (raw responses)",
+   "url": "https://docs.adyen.com/development-resources/raw-acquirer-responses"
+  },
+  {
+   "what": "Payments and Risk (decline codes)",
+   "url": "https://paymentsandrisk.com/docs/reference/decline-codes/"
+  },
+  {
+   "what": "Slicker (Visa codes)",
+   "url": "https://www.slickerhq.com/tools/decline-codes/visa"
+  },
+  {
+   "what": "Checkout.com (advice codes 42 and 45)",
+   "url": "https://www.checkout.com/docs/developer-resources/codes/recommendation-codes"
+  },
+  {
+   "what": "Durango Merchant Services (21)",
+   "url": "https://durangomerchantservices.com/glossary/decline-code-21-no-action-taken/"
+  },
+  {
+   "what": "Payment Defender (71, 76, 77, 81, 84, 89)",
+   "url": "https://paymentdefender.com/reason-codes/decline/mastercard/84"
+  },
+  {
+   "what": "Midtrans (N5: resubmitted after the maximum number of days)",
+   "url": "https://docs.midtrans.com/reference/channel-response-code"
+  },
+  {
+   "what": "Solidgate (advice codes)",
+   "url": "https://docs.solidgate.com/payments/card-payments/recover-revenue/merchant-advice-codes/"
+  }
+ ],
+ "check_names": {
+  "cvv": "CVV result",
+  "avs": "address check (US and Canadian cards, UK last)",
+  "expiry": "expiry date",
+  "threeds": "3DS result",
+  "pin": "PIN result",
+  "amount": "amount against approved payments",
+  "velocity": "many tries on one card",
+  "setup": "channel, type, card type and product",
+  "where": "merchant, route, country or BIN that stands out",
+  "cross_border": "card country against merchant country",
+  "money_moved": "whether an approved or reversed payment already exists",
+  "sequence": "order and age of earlier authorizations",
+  "resubmission": "how many tries came before and how long after the first one",
+  "retried": "how it was retried and whether that worked",
+  "later_success": "whether the card worked later",
+  "advice": "advice codes sent with it",
+  "clock": "hours that stand out"
+ },
+ "visa_categories": {
+  "1": {
+   "name": "Issuer will never approve",
+   "retry": "Never, on the same card"
+  },
+  "2": {
+   "name": "Issuer cannot approve at this time",
+   "retry": "Up to 20 attempts in 30 days"
+  },
+  "3": {
+   "name": "Data quality, revalidate payment information",
+   "retry": "Only after correcting the details, up to 20 attempts in 30 days"
+  },
+  "4": {
+   "name": "Generic",
+   "retry": "Up to 20 attempts in 30 days"
+  }
+ }
+}

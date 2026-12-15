@@ -1,0 +1,9 @@
+{
+  "name": "paydata-decline-investigator",
+  "displayName": "Paydata's Decline Investigator",
+  "version": "0.3.5",
+  "description": "Finds where card payments started failing, sizes the impact, explains the likely cause and checks your reattempts against Visa and Mastercard rules, from a CSV of your own transactions.",
+  "author": { "name": "paydata-ops", "url": "https://github.com/paydata-ops" },
+  "license": "MIT",
+  "keywords": ["payments", "declines", "approval-rate", "authorization", "3ds", "fintech"]
+}
