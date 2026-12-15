@@ -1,0 +1,12 @@
+{
+  "name": "paydata-ops",
+  "description": "Payments analysis plugins by paydata-ops",
+  "owner": { "name": "paydata-ops" },
+  "plugins": [
+    {
+      "name": "paydata-decline-investigator-full",
+      "source": "./",
+      "description": "Full version: finds where card payments started failing, with ready-made, tested calculations."
+    }
+  ]
+}

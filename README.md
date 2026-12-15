@@ -11,6 +11,25 @@ Give Claude an export of your payments and ask "why did our approval rate drop?"
 | **investigate-declines** | "Where are we losing approvals?" with a CSV attached | Problems found by country, brand, acquirer, merchant and issuer, with dates, size, likely cause and next check. Also a check of your reattempts against Visa and Mastercard rules |
 | **explain-decline** | "What does code 59 mean on Visa, and can we retry it?" | The meaning in practice, who declined it, the Visa category or Mastercard advice, whether a retry is allowed and the next step |
 
+## Two editions
+
+| | Full version (this page) | Directory edition |
+|---|---|---|
+| **Calculations** | Ready-made and tested | Written by Claude each time, and checked against a sample with known answers |
+| **Contains programs** | Yes, three Python files | No, only instructions and reference text |
+| **Reviewed by Anthropic** | No | Not listed yet |
+| **Where** | Install from GitHub, below | [directory-edition](directory-edition) folder |
+
+Install one of them, not both: they answer the same questions.
+
+## Install the full version
+
+**In Claude (web or desktop):** open **Customize**, then **Plugins**, **Add**, **Add marketplace**. Paste `https://github.com/paydata-ops/paydata-decline-investigator`, then add the plugin from the list.
+
+**In Claude Code:** `/plugin install paydata-decline-investigator-full --marketplace paydata-ops/paydata-decline-investigator`
+
+It contains programs that run on your data, so read the source first if you like. They're described under "What it runs, and privacy".
+
 ## Sample result
 
 ![Sample result on made-up data: four problems with their dates, decline rates, value and likely causes, a chart of one spike, and a summary of reattempts](assets/sample-result.png)
