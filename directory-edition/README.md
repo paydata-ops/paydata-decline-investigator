@@ -40,6 +40,8 @@ To check reattempts, add a **card token or hash**, the **time of day**, and the 
 
 The plugin is instructions and reference text. It contains no programs, connects to nothing and stores nothing. Claude reads the file you share and does the calculations in your session, under your Claude plan's own data terms. For a code that isn't in the library, Claude may look it up in a provider's public documentation.
 
+[Privacy policy](https://github.com/paydata-ops/paydata-decline-investigator/blob/main/directory-edition/PRIVACY.md)
+
 ## How reliable is it?
 
 - Claude writes the calculation fresh each time, so results can vary. The sample check is there to catch mistakes, and Claude should tell you whether it passed.
