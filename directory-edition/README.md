@@ -13,9 +13,14 @@ Give Claude an export of your payments and ask "why did our approval rate drop?"
 
 ## Sample result
 
-![Sample result on made-up data: two problems with dates, decline rates, value and likely causes, a chart of one spike, and a summary of reattempts](assets/sample-result.png)
+On the made-up sample that comes with the plugin, it finds two problems that are still running:
 
-The correct answer for the small made-up sample that comes with the plugin. Claude's written answer will look different.
+| Where | Decline rate | Extra declined value | Likely cause |
+|---|---|---|---|
+| Merchant M3, since 10 Nov | 12% → 39% | $1,856 | Wrong CVV results, hidden behind code 05 |
+| Germany, Visa, acquirer B, since 12 Nov | 17% → 66% | $899 | Codes 91 and 96: connection faults on one route |
+
+It also flags retries at M2 after Visa "never approve" declines, and at M4 past Mastercard's limit of 10 in 24 hours.
 
 ## Try it
 
